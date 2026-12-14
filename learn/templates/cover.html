@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% load static %}{% block body %}
+<section id="cover" class="v on">
+<div id="bgi"><canvas id="bg"></canvas></div>
+<div class="ct"><div class="eye">Track 04 · Post-Quantum Cryptography</div>
+<h1><span class="w gt" style="--i:0">Break</span> <span class="w gt" style="--i:1">the</span> <span class="w gt" style="--i:2">Lock,</span><br><span class="w gw" style="--i:3">Build</span> <span class="w gw" style="--i:4">the</span> <span class="w gw" style="--i:5">Lock.</span></h1>
+<p>Quantum computers will crack today’s encryption. Learn why, step by step, then see the new math that keeps us safe.</p>
+<a class="btn" href="{% url 'levels' %}">Enter the journey →</a><a class="btn alt" href="{% url 'why' %}">Why it matters</a></div></section>
+<script src="{% static 'js/cover_bg.js' %}"></script>{% endblock %}

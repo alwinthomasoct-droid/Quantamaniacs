@@ -1,0 +1,14 @@
+{% extends "app.html" %}{% block main %}
+<div class="r"><small style="color:var(--te);letter-spacing:.2em">START HERE</small>
+<h2>Nine levels. <span class="g">Zero prior knowledge.</span></h2>
+<p class="lead">Begin at Level 0, and visit “Threat · Yardstick · Clock” in the sidebar for the big picture. Every level has a recap, an analogy, a playable game, the quantum idea built from that analogy, and a worked maths example. Solve games and quizzes to earn points.</p>
+<div class="chips"><span class="chip" style="color:var(--te)">Teal: classical</span><span class="chip" style="color:var(--pu)">Purple: quantum (simulated)</span><span class="chip" style="color:var(--go)">Gold: the maths</span></div></div>
+<div class="grid">{% for n,l in all_levels %}<a class="card r lk" data-n="{{ n }}" href="{% url 'level' n %}"><small>LEVEL {{ n }}</small><h3>{{ l.t }}</h3><p>{{ l.tag }}</p></a>{% endfor %}</div><h3>The whole story on one page</h3><div class="tw"><table class="tb"><tr><th>Topic</th><th>Everyday picture</th><th>Technical statement</th></tr>
+<tr><td>Quantum computer</td><td>Waves cancelling</td><td>Interference of amplitudes over n qubits</td></tr>
+<tr><td>RSA, ECC</td><td>Paint, secret hops</td><td>Hidden periodicity; broken by Shor</td></tr>
+<tr><td>QFT</td><td>Finding the beat</td><td>Maps a period r to peaks near multiples of Q/r</td></tr>
+<tr><td>QKD</td><td>Soap bubbles</td><td>Measurement disturbance, no-cloning</td></tr>
+<tr><td>PQC</td><td>Changing locks early</td><td>Classical schemes with no known efficient quantum attack</td></tr>
+<tr><td>SVP</td><td>Nearest tree</td><td>Shortest non-zero lattice vector</td></tr>
+<tr><td>Noise (LWE)</td><td>Smudged recipes</td><td>b = As + e hides s; no clean period to exploit</td></tr>
+<tr><td>ML-KEM</td><td>Foggy locked box</td><td>Module-LWE key encapsulation, FIPS 203</td></tr></table></div>{% endblock %}

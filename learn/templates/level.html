@@ -1,0 +1,18 @@
+{% extends "app.html" %}{% block title %}Level {{ n }}: {{ l.t }}{% endblock %}{% block battr %} class="app" data-level="{{ n }}"{% endblock %}{% block main %}
+<div class="r"><small style="color:var(--te);letter-spacing:.2em">LEVEL {{ n }} · {{ l.tag|upper }}</small><h2 class="g">{{ l.t }}</h2><p class="lead">{{ l.intro }}</p>
+<button class="pill" id="eli">🧒 Explain like I’m 10</button> <button class="pill" id="ra">🔊 Read aloud</button></div>
+<div class="blk eli" id="elib"><b>Like you’re 10</b><p>{{ l.eli }}</p></div>
+<div class="blk r"><b style="color:var(--mu)">Recap</b><p>{{ l.recap }}</p></div>
+<div class="blk ana r"><b>Analogy</b><p>{{ l.ana }}</p></div>
+<div class="vis r"><div id="st" data-gp="{{ l.gp }}">{{ l.gp }}</div><canvas id="cv" width="1200" height="520"></canvas>
+{% for s in l.sl %}<label class="sl">{{ s.3 }} <input type="range" min="{{ s.0 }}" max="{{ s.1 }}" value="{{ s.2 }}"><b>{{ s.2 }}</b></label>{% endfor %}
+<div class="ft"><span>{% if n == 4 %}QUANTUM STEP (SIMULATED on a normal computer){% else %}Game: +20 points when solved{% endif %}</span><button onclick="pl=!pl;this.textContent=pl?'Pause':'Play'">Pause</button></div></div>
+<div class="blk look r"><b>What am I looking at?</b><p>{{ l.look }}</p></div>
+<div class="blk r"><b style="color:var(--go)">Symbol passport</b><div class="sym">{% for s in l.sym %}<span>{{ s }}</span>{% endfor %}</div></div>
+<div class="blk qn r"><b>{{ l.ql|default:"The quantum explanation" }}</b><p>{{ l.q }}</p></div>
+{% for t,d in l.x %}<div class="blk dp r"><b>{{ t }}</b><p>{{ d }}</p></div>{% endfor %}
+<div class="blk my r"><b>Myth vs fact</b><p>{{ l.myth }}</p></div>
+<div class="blk mt r"><b>Worked example</b><p>{{ l.m }}</p></div>
+{% if l.pc %}<div class="blk r"><b style="color:var(--go)">Pencil challenge</b>{% for qq,aa in l.pc %}<p>{{ qq }}</p><details class="ans"><summary>Show answer</summary><p>{{ aa }}</p></details>{% endfor %}</div>{% endif %}
+<p><a class="pill" href="{% url 'quiz' %}?level={{ n }}">🧠 Test yourself on this level →</a></p>
+<div class="nav">{% if prev is not None %}<a href="{% url 'level' prev %}">← Level {{ prev }}</a>{% else %}<span></span>{% endif %}{% if next %}<a href="{% url 'level' next %}">Level {{ next }} →</a>{% else %}<a href="{% url 'quiz' %}">Final quiz ✓</a>{% endif %}</div>{% endblock %}

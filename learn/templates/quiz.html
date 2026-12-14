@@ -1,0 +1,6 @@
+{% extends "app.html" %}{% block main %}
+<div class="r"><small style="color:var(--te);letter-spacing:.2em">QUIZ & REWARDS</small><h2 class="g">Test your knowledge</h2>
+<p class="lead">+10 points per correct answer, +5 bonus on a streak of 3. Each question pays once.</p>
+<p><a class="pill" href="{% url 'quiz' %}">All</a> {% for n,l in all_levels %}<a class="pill" href="?level={{ n }}">L{{ n }}</a> {% endfor %}<a class="pill" href="?level=t">⚔️ T·Y·C</a></p></div>
+<div id="qz" class="vis"><small id="qn"></small><h3 id="qt"></h3><div id="qo"></div><p id="qe" class="lead"></p><button class="pill" id="nx" style="display:none">Next →</button></div>
+{{ quiz|json_script:"qd" }}{% endblock %}

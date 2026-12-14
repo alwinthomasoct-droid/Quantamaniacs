@@ -1,0 +1,35 @@
+{% extends "app.html" %}{% block main %}
+<div class="r"><small style="color:var(--te);letter-spacing:.2em">WHY QUANTUM MATTERS FOR PQC</small><h2 class="g">Threat · Yardstick · Clock</h2>
+<p class="lead">Quantum computing is the reason post-quantum cryptography (PQC) exists, but it is <b>not</b> part of how PQC works. The new locks run on ordinary computers. Quantum computing plays three roles around them.</p></div>
+<div class="grid"><div class="card r"><small>ROLE 1</small><h3>The threat</h3><p>Shor’s algorithm breaks RSA and elliptic curves: a catapult today’s walls cannot survive.</p></div>
+<div class="card r"><small>ROLE 2</small><h3>The yardstick</h3><p>New locks must resist known quantum attacks too: test the new walls against the catapult.</p></div>
+<div class="card r"><small>ROLE 3</small><h3>The clock</h3><p>Nobody knows the date, but stolen data can be opened later: a deadline with a hidden date.</p></div></div>
+<h3>Role 1: The threat</h3>
+<p class="lead">Today’s locks are safe because a normal computer cannot un-mix the paint (factor a huge number) in a sensible time. Shor’s algorithm lets a quantum computer find the hidden repeating pattern that does it. Choose a lock, then fire the quantum computer.</p>
+<div class="vis r"><div id="tb"><button class="pill on">RSA</button><button class="pill">ECC / Diffie-Hellman</button><button class="pill">AES-128</button><button class="pill">AES-256</button><button class="pill">Lattice (ML-KEM)</button></div><canvas id="tc" width="1200" height="420"></canvas><div id="tv" class="note">Pick a lock above to fire.</div></div>
+<div class="tw"><table class="tb"><tr><th>Type</th><th>Effect of a big quantum computer</th><th>What to do</th></tr>
+<tr><td>RSA, elliptic curves, Diffie-Hellman</td><td><b>Broken</b> by Shor (fast, not just faster)</td><td>Replace them: this is PQC</td></tr>
+<tr><td>AES and hashes</td><td>Only a square-root speed-up from Grover’s search, which roughly halves the key strength</td><td>Use longer keys, such as AES-256</td></tr>
+<tr><td>Lattice, hash-based and code-based schemes</td><td>No known efficient quantum attack at standard sizes (believed, not proven)</td><td>These are the new locks</td></tr></table></div>
+<div class="blk qn r"><b>Key idea</b><p>A quantum computer does not speed up everything. It speeds up specific structures, such as a hidden repeating period. That is why some locks fall and others do not.</p></div>
+<h3>Role 2: The yardstick</h3>
+<p class="lead">Before quantum computers, “secure” meant “no known normal algorithm breaks it”. Now it means “no known normal <i>or quantum</i> algorithm breaks it”. Cryptographers study quantum algorithms the way a locksmith studies lockpicks, and choose problems where the lockpick has no clean pattern to grab. In Learning With Errors, the deliberate errors destroy the repeating pattern Shor needs. Try it: the quantum lockpick listens for a rhythm. Add noise until it hears nothing.</p>
+<div class="vis r"><div id="ys" class="note">Game: raise the noise until the lock holds (+20 ⭐)</div><canvas id="yc" width="1200" height="440"></canvas><label class="sl">Noise <input type="range" id="nz" min="0" max="100" value="0"><b>0</b></label><div id="yv" class="note"></div></div>
+<div class="blk my r"><b>Why “believed hard, not proven”</b><p>Researchers keep testing new quantum algorithms for lattice problems. Nobody has proven that no efficient attack exists, so honest wording is “believed hard”.</p></div>
+<h3>Role 3: The clock</h3>
+<div class="tw"><table class="tb"><tr><th>Fact</th><th>Why it matters</th></tr>
+<tr><td>A quantum computer big enough to break real RSA needs large-scale error correction</td><td>It does not exist yet, so nothing is broken today</td></tr>
+<tr><td>Nobody can date its arrival exactly</td><td>Estimates vary and keep changing</td></tr>
+<tr><td>Harvest now, decrypt later</td><td>Encrypted data copied today could be opened later</td></tr>
+<tr><td>Replacing locks across the internet takes years</td><td>You must start before the threat is real</td></tr></table></div>
+<p class="lead"><b>Mosca’s rule:</b> if X + Y &gt; Z, you are late. X = years the data must stay secret, Y = years to migrate, Z = years until a capable quantum computer (a guess). This is why NIST published ML-KEM, ML-DSA and SLH-DSA in 2024, before the threat exists. Slide the numbers (the default is X = 10, Y = 5, Z = 12).</p>
+<div class="vis r"><canvas id="mc" width="1200" height="300"></canvas>
+<label class="sl">X: years data must stay secret <input type="range" id="mx" min="0" max="30" value="10"><b>10</b></label>
+<label class="sl">Y: years to migrate <input type="range" id="my" min="0" max="20" value="5"><b>5</b></label>
+<label class="sl">Z: years until quantum computer <input type="range" id="mz" min="0" max="40" value="12"><b>12</b></label></div>
+<h3>What quantum is not doing in PQC</h3>
+<details class="ans"><summary>Mix-up: “PQC uses quantum computers”</summary><p>No. It uses ordinary maths on ordinary computers.</p></details>
+<details class="ans"><summary>Mix-up: “PQC is quantum key distribution”</summary><p>No. QKD uses quantum light and special hardware (Level 8). PQC is a software upgrade.</p></details>
+<details class="ans"><summary>Mix-up: “Quantum computers break all encryption”</summary><p>No. They break the public-key locks based on factoring and discrete logs.</p></details>
+<div class="blk qn r"><b>One sentence for judges</b><p>Quantum computers do not build the new locks. They are the attacker that forced us to design them, the yardstick we test them against, and the clock that tells us to hurry.</p></div>
+<p><a class="pill" href="{% url 'quiz' %}?level=t">🧠 Take the Threat · Yardstick · Clock quiz →</a></p>{% endblock %}

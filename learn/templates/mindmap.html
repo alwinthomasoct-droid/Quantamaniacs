@@ -1,0 +1,34 @@
+{% extends "app.html" %}{% load static %}{% block main %}
+<div class="r">
+  <small style="color:var(--te);letter-spacing:.2em">CONCEPT MAP</small>
+  <h2 class="g">Post-Quantum Cryptography Mindmap</h2>
+  <p class="lead">Click <b>Post Quantum Cryptography</b> to reveal the 10 core topics, then click any topic to reveal its meaning, analogy, and key number.</p>
+</div>
+<div class="vis r">
+  <div class="ctl" style="justify-content:space-between">
+    <div>
+      <button class="pill" id="mm-exp">Expand all</button>
+      <button class="pill" id="mm-col">Collapse all</button>
+      <button class="pill" id="mm-fit">Fit view</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <button class="pill" id="mm-zm" aria-label="Zoom out">−</button>
+      <span id="mm-zp" style="min-width:4ch;text-align:center;font-size:.85rem">100%</span>
+      <button class="pill" id="mm-zp2" aria-label="Zoom in">+</button>
+    </div>
+  </div>
+  <div id="mm-wrap" style="position:relative;width:100%;height:min(68vh,640px);min-height:420px;border-radius:12px;background:radial-gradient(circle at 30% 30%,rgba(99,102,241,.08),rgba(5,6,15,.85));border:1px solid var(--bd);overflow:hidden;cursor:grab;user-select:none;touch-action:none">
+    <svg id="mm-svg" width="100%" height="100%" style="display:block">
+      <g id="mm-vp">
+        <g id="mm-edges"></g>
+        <g id="mm-nodes"></g>
+      </g>
+    </svg>
+  </div>
+  <div class="ft">
+    <span>Click nodes to expand/collapse · Drag to pan · Scroll to zoom</span>
+    <span id="mm-cnt">1 visible node</span>
+  </div>
+</div>
+{% endblock %}
+{% block js %}<script src="{% static 'js/mindmap.js' %}"></script>{% endblock %}

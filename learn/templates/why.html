@@ -1,0 +1,16 @@
+{% extends "app.html" %}{% block main %}
+<div class="r"><small style="color:var(--te);letter-spacing:.2em">WHY IT MATTERS</small><h2 class="g">The clock is already ticking</h2></div>
+<div class="blk ana r"><b>Harvest now, decrypt later</b><p>Attackers can copy encrypted data today and wait. Press nothing: just watch the timeline.</p></div>
+<div class="vis r"><canvas id="w1" width="1200" height="420"></canvas></div>
+<div class="blk ana r"><b>Why bigger numbers are not a fix</b><p>Like doubling rice on a chessboard, the work to factor by trial division explodes as the number grows. Slide to see it. (Naive trial division only; real attacks are smarter, which is why the standards move to new maths.)</p></div>
+<div class="vis r"><canvas id="w2" width="1200" height="420"></canvas><label class="sl">Bits in the number <input type="range" id="bits" min="8" max="256" step="8" value="64"></label></div>
+<h3>The migration roadmap</h3><div class="grid">
+<div class="card r"><small>STEP 1</small><h3>Inventory</h3><p>Find where public-key cryptography is used.</p></div>
+<div class="card r"><small>STEP 2</small><h3>Prioritise</h3><p>Protect long-lived sensitive data first.</p></div>
+<div class="card r"><small>STEP 3</small><h3>Test hybrid</h3><p>Run classical and post-quantum together.</p></div>
+<div class="card r"><small>STEP 4</small><h3>Migrate & monitor</h3><p>Switch over and keep watching research.</p></div></div>
+<h3>The new standards (NIST)</h3><div class="grid">
+<div class="card r"><small>FIPS 203</small><h3>ML-KEM</h3><p>Key establishment, based on module lattices.</p></div>
+<div class="card r"><small>FIPS 204</small><h3>ML-DSA</h3><p>Digital signatures, based on module lattices.</p></div>
+<div class="card r"><small>FIPS 205</small><h3>SLH-DSA</h3><p>Digital signatures, based on hash functions.</p></div></div>
+<div class="blk my r"><b>Honest note</b><p>PQC runs on ordinary computers, unlike quantum key distribution, which needs special hardware. Security is believed, not proven. Check NIST’s official pages for the latest status before presenting.</p></div>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load static %}{% block battr %} class="app"{% endblock %}{% block body %}
+<input type="checkbox" id="mt" hidden><label for="mt" class="mbtn">☰</label>
+<aside class="sb">{% with u=request.resolver_match.url_name %}
+<div class="brand">🔐 Break the Lock</div>
+<a href="{% url 'cover' %}">🏠 Home</a>
+<a href="{% url 'levels' %}"{% if u == 'levels' %} class="on"{% endif %}>🧭 All levels</a>
+<h4>LEVELS</h4><div class="sub">{% for n,l in all_levels %}<a class="lk{% if u == 'level' and request.resolver_match.kwargs.n == n %} on{% endif %}" data-n="{{ n }}" href="{% url 'level' n %}">{{ n }} · {{ l.t }}</a>{% endfor %}</div>
+<h4>EXPLORE</h4>
+<a href="{% url 'quiz' %}"{% if u == 'quiz' %} class="on"{% endif %}>🧠 Quiz & rewards</a>
+<a href="{% url 'mindmap' %}"{% if u == 'mindmap' %} class="on"{% endif %}>🗺️ Mindmap</a>
+<a href="{% url 'twin' %}"{% if u == 'twin' %} class="on"{% endif %}>🧊 Quantum-Safe Twin</a>
+<a href="{% url 'tyc' %}"{% if u == 'tyc' %} class="on"{% endif %}>⚔️ Threat · Yardstick · Clock</a>
+<a href="{% url 'why' %}"{% if u == 'why' %} class="on"{% endif %}>🌍 Why it matters</a>
+<a href="{% url 'glossary' %}"{% if u == 'glossary' %} class="on"{% endif %}>📖 Glossary</a>
+<div class="pbox"><div>⭐ <b class="pts">0</b> points</div><small><span class="dn">0</span>/{{ all_levels|length }} games solved</small><div class="bar"><i id="pb"></i></div></div>{% endwith %}</aside>
+<button id="aib" class="ai-fab" aria-label="Ask the AI guide">✨ Ask AI</button>
+<div id="aix" class="ai-box"><div class="ai-h">✨ Quantum guide <small>powered by Gemini</small></div><div id="ail" class="ai-l"></div>
+<div class="ai-c"><button class="aic">Explain this level simply</button><button class="aic">What is Shor’s algorithm?</button><button class="aic">Quiz me with one question</button></div>
+<form id="aif" class="ai-f"><input id="aii" placeholder="Ask anything about the topic…" autocomplete="off" maxlength="600"><button class="pill">Send</button></form></div>
+<main class="mn"><div class="pg">{% block main %}{% endblock %}</div></main><script src="{% static 'js/assistant.js' %}"></script>{% endblock %}

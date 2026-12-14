@@ -1,0 +1,3 @@
+{% extends "app.html" %}{% block main %}
+<div class="r"><small style="color:var(--te);letter-spacing:.2em">GLOSSARY</small><h2 class="g">Every term, in plain words</h2><input id="gs" class="srch" placeholder="Search terms…"></div>
+<div id="gl">{% for t,d in terms %}<div class="blk gt2"><b style="color:var(--pu)">{{ t }}</b><p>{{ d }}</p></div>{% endfor %}</div>{% endblock %}
