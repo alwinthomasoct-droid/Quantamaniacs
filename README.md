@@ -15,7 +15,6 @@ Open at: https://post-quantum-cryptography-pn5i.onrender.com/
 - [Local Development Setup](#local-development-setup)
 - [Environment Variables](#environment-variables)
 - [AI Assistant (`/api/ask/`)](#ai-assistant-apiask)
-- [Deploying to Render](#deploying-to-render)
 - [Security & Educational Notes](#security--educational-notes)
 
 ---
@@ -201,3 +200,8 @@ pqc-django/
 
 ---
 
+## Security & Educational Notes
+
+- **No database:** No user accounts or sensitive personal data are stored on the server.
+- **API key protection:** `GEMINI_API_KEY` is read exclusively by Django on the server and never sent to the browser.
+- **Classroom simulations:** The Shor’s algorithm, QFT, LWE, and Digital Twin demos run classical simulations designed to build intuition; they do not execute on real quantum hardware.
